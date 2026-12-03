@@ -1,3 +1,6 @@
+// Prefixo do endereço (ex.: /portfolio na VPS). O next/link aplica sozinho; <a> e next/image, não.
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const site = {
   url: "https://wenderu00.github.io",
   name: "Márcio Wendell",
@@ -21,7 +24,7 @@ export const contact = {
   github: "https://github.com/wenderu00",
   youtube: "https://www.youtube.com/@MW_JS_Testing",
   linkedin: "https://www.linkedin.com/in/marcio-wendell",
-  cv: "/curriculo-marcio-wendell.pdf",
+  cv: `${basePath}/curriculo-marcio-wendell.pdf`,
 };
 
 export type ServiceIcon = "terminal" | "shield" | "flow" | "spark";

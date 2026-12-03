@@ -3,6 +3,7 @@ import { MateOMutante } from "@/components/mutante/MateOMutante";
 import type { CSSProperties, ReactNode } from "react";
 import { ConsoleGreeting } from "./console-greeting";
 import {
+  basePath,
   contact,
   featuredProjects,
   highlights,
@@ -185,7 +186,7 @@ export default function Home() {
           </div>
           <div style={delay(450)} className="hero-rise relative max-w-[400px] flex-[1_1_300px]">
             <Image
-              src="/foto-marcio.jpg"
+              src={`${basePath}/foto-marcio.jpg`}
               alt="Foto de Márcio Wendell"
               width={720}
               height={828}
