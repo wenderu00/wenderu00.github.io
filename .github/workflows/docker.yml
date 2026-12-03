@@ -1,4 +1,8 @@
 name: Docker image
+
+# Gera ghcr.io/wenderu00/portfolio:latest para a VPS, onde o portfólio mora em /portfolio/
+# (as rotas ficam no repo wenderu00/vps). Se os secrets da VPS existirem, já atualiza lá.
+# Secrets: VPS_HOST, VPS_USER, VPS_SSH_KEY
 on:
   push:
     branches: [main]
@@ -7,6 +11,10 @@ on:
 permissions:
   contents: read
   packages: write
+
+concurrency:
+  group: vps
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -23,6 +31,32 @@ jobs:
         with:
           context: .
           push: true
+          # Mesmo valor do handle_path no Caddyfile do repo vps.
+          build-args: |
+            NEXT_PUBLIC_BASE_PATH=/portfolio
           tags: ghcr.io/wenderu00/portfolio:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+    steps:
+      - name: Atualizar o container na VPS
+        if: env.VPS_HOST != ''
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            set -e
+            cd ~/vps
+            docker compose pull portfolio
+            docker compose up -d portfolio
+            docker image prune -f
+      - name: Sem secrets da VPS
+        if: env.VPS_HOST == ''
+        run: echo "Imagem publicada. Defina VPS_HOST, VPS_USER e VPS_SSH_KEY para atualizar a VPS sozinho."
