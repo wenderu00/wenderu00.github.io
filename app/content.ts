@@ -1,8 +1,8 @@
-// Prefixo do endereço (ex.: /portfolio na VPS). O next/link aplica sozinho; <a> e next/image, não.
+// Prefixo do endereço, vazio na raiz do domínio. O next/link aplica sozinho; <a> e next/image, não.
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const site = {
-  url: "https://wenderu00.github.io",
+  url: "https://marciowendell.com.br",
   name: "Márcio Wendell",
   title: "Márcio Wendell · Portfólio",
   description:
@@ -136,7 +136,7 @@ export const otherProjects: {
     tech: "React · TypeScript",
     links: [
       { label: "Código", href: "https://github.com/wenderu00/XPomodoro" },
-      { label: "Ver online", href: "https://wenderu00.github.io/XPomodoro/" },
+      { label: "Ver online", href: "https://xpomodoro.marciowendell.com.br/" },
     ],
   },
   {
@@ -152,7 +152,7 @@ export const otherProjects: {
     tech: "TypeScript · Vitest · Playwright",
     links: [
       { label: "Código", href: "https://github.com/wenderu00/the-galadur" },
-      { label: "Jogar online", href: "https://wenderu00.github.io/the-galadur/" },
+      { label: "Jogar online", href: "https://galadur.marciowendell.com.br/" },
     ],
   },
   {

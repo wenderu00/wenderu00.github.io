@@ -3,7 +3,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
-# Vazio por padrão (raiz). O workflow passa /portfolio para a imagem da VPS.
+# Vazio por padrão: o portfólio fica na raiz de https://marciowendell.com.br.
 ARG NEXT_PUBLIC_BASE_PATH=""
 ENV NEXT_PUBLIC_BASE_PATH=$NEXT_PUBLIC_BASE_PATH
 RUN npm run build

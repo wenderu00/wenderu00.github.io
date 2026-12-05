@@ -2,7 +2,7 @@
 
 Portfólio pessoal de **Márcio Wendell**, desenvolvedor full-stack em Recife (PE).
 
-**No ar:** [wenderu00.github.io](https://wenderu00.github.io)
+**No ar:** [marciowendell.com.br](https://marciowendell.com.br)
 
 ![Página inicial do portfólio](docs/screenshot.png)
 
@@ -13,11 +13,11 @@ Portfólio pessoal de **Márcio Wendell**, desenvolvedor full-stack em Recife (P
 - Tailwind CSS 4 com tokens de tema em `app/globals.css`
 - [Motion](https://motion.dev) para animações de interface, [PixiJS 8](https://pixijs.com) para as cenas em canvas e [GSAP](https://gsap.com) (com MorphSVG e DrawSVG) para os personagens em SVG do minijogo
 - Vitest e [Stryker](https://stryker-mutator.io) para a lógica do minijogo, Playwright com [playwright-bdd](https://vitalets.github.io/playwright-bdd) para testes E2E e `node:test` para testes do build
-- GitHub Actions e GitHub Pages para CI e deploy
+- GitHub Actions para CI e deploy; nginx na VPS, atrás do Caddy, serve o site
 
 ## Decisões
 
-- **Site 100% estático.** Sem servidor nem banco: o build gera HTML, CSS e imagens em `out/`, publicados no GitHub Pages.
+- **Site 100% estático.** Sem servidor nem banco: o build gera HTML, CSS e imagens em `out/`, servidos por nginx na VPS em https://marciowendell.com.br.
 - **Conteúdo separado do layout.** Textos, projetos, stack e contatos ficam em `app/content.ts`; `app/page.tsx` só cuida da apresentação.
 - **Motion para a interface, PixiJS para o canvas.** Motion cuida do que é DOM: reveals no scroll (em qualquer navegador), barra de progresso com mola, sublinhado do menu, filtro da stack, pipeline, nome que "decodifica", botões magnéticos e cards com inclinação. PixiJS desenha o que o DOM não aguenta: o campo de partículas do hero, o jardim da semeadura e o jogo de caçar mutantes da 404. O Pixi só é baixado depois que a página carrega, pausa fora da tela e, com `prefers-reduced-motion`, fica desligado (o hero volta à grade de pontos em CSS).
 - **Mate o mutante.** Na seção "O que faço", um minijogo ensina teste de mutação: um operador do código é trocado e os guardiões (um por teste) tentam pegar o mutante. A lógica fica em `lib/mutante/` (TypeScript puro, testada com Vitest e com 100% de mutation score no Stryker), a cena em `components/mutante/CenaGsap.tsx` e o jogo em `JogoMutante.tsx`. O jogo e o GSAP só são baixados quando a seção se aproxima da tela; com `prefers-reduced-motion` a cena usa só transições de opacidade.
@@ -86,7 +86,7 @@ Na primeira execução dos testes E2E, instale o navegador com `npx playwright i
 ## Deploy
 
 - Todo PR para `main` roda lint, testes unitários, testes de mutação, testes do build, geração do currículo e testes E2E (`.github/workflows/ci.yml`).
-- Todo push na `main` repete as verificações e publica `out/`, com o PDF do currículo, no GitHub Pages (`.github/workflows/deploy.yml`).
+- Todo push na `main` repete as verificações (`.github/workflows/ci.yml`) e publica `out/`, com o PDF do currículo, na VPS (`.github/workflows/docker.yml`).
 
 ## Contato
 

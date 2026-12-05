@@ -24,7 +24,7 @@ before(() => {
   html = existsSync(indexHtml) ? readFileSync(indexHtml, "utf8") : "";
 });
 
-test("build generates a static site in out/ for GitHub Pages", () => {
+test("build generates a static site in out/", () => {
   assert.ok(existsSync(indexHtml), "out/index.html must exist");
   assert.match(html, /src="\/_next\/static\//, "assets must load from the site root");
 });
@@ -60,9 +60,9 @@ test("projects are listed", () => {
 test("projects with public code link to it", () => {
   for (const href of [
     "https://github.com/wenderu00/XPomodoro",
-    "https://wenderu00.github.io/XPomodoro/",
+    "https://xpomodoro.marciowendell.com.br/",
     "https://github.com/wenderu00/the-galadur",
-    "https://wenderu00.github.io/the-galadur/",
+    "https://galadur.marciowendell.com.br/",
     "https://github.com/wenderu00/requisitos-pipeline",
     "https://github.com/wenderu00/bdd-e2e-tester",
   ]) {
@@ -92,7 +92,7 @@ test("link preview image is exported with an absolute URL", () => {
   const match = html.match(/<meta property="og:image" content="(https:\/\/wenderu00\.github\.io\/[^"]+)"/);
   assert.ok(match, "og:image meta with absolute URL");
   const file = new URL(match[1]).pathname.slice(1);
-  assert.match(file, /\.png$/, "GitHub Pages sets the content type from the file extension");
+  assert.match(file, /\.png$/, "the static server sets the content type from the file extension");
   assert.ok(existsSync(path.join(outDir, file)), `out/${file} must exist`);
 });
 

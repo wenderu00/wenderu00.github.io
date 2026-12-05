@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// Vazio no GitHub Pages e na VPS: nos dois o portfólio fica na raiz do domínio.
+// Vazio: o portfólio fica na raiz de https://marciowendell.com.br.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
