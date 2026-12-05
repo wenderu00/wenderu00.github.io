@@ -1,6 +1,7 @@
 import { before, test } from "node:test";
 import assert from "node:assert/strict";
 import { execSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import path from "node:path";
 
@@ -85,7 +86,12 @@ test("theme uses the MW channel yellow, not the old green", () => {
 test("MW badge is the logo and the favicon", () => {
   assert.match(html, /aria-label="Márcio Wendell, início"/);
   assert.match(html, /<link rel="icon" href="\/icon\.svg/);
-  assert.ok(!existsSync(path.join(outDir, "favicon.ico")), "template favicon removed");
+  assert.match(html, /<link rel="apple-touch-icon" href="\/apple-icon\.png/);
+  // O favicon.ico existe, mas é o MW, não o padrão do create-next-app.
+  const favicon = path.join(outDir, "favicon.ico");
+  assert.ok(existsSync(favicon), "favicon.ico for browsers that ask for it directly");
+  const md5 = createHash("md5").update(readFileSync(favicon)).digest("hex");
+  assert.notEqual(md5, "2be26fb5639bc7a24d9c816567b0de5f", "template favicon removed");
 });
 
 test("link preview image is exported with an absolute URL", () => {
