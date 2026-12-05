@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
-// Vazio no GitHub Pages (raiz do domínio). Na VPS, a imagem é construída com /portfolio,
-// porque o Caddy serve o portfólio em http://IP/portfolio/.
+// Vazio no GitHub Pages e na VPS: nos dois o portfólio fica na raiz do domínio.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {

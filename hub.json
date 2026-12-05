@@ -3,5 +3,6 @@
   "nome": "Portfólio",
   "descricao": "Quem sou e o que faço.",
   "tags": ["pessoal"],
-  "slug": "portfolio"
+  "slug": "portfolio",
+  "url": "https://marciowendell.com.br/"
 }

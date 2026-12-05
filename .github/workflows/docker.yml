@@ -1,6 +1,6 @@
 name: Docker image
 
-# Gera ghcr.io/wenderu00/portfolio:latest para a VPS, onde o portfólio mora em /portfolio/
+# Gera ghcr.io/wenderu00/portfolio:latest para a VPS, onde o portfólio fica na raiz de https://marciowendell.com.br
 # (as rotas ficam no repo wenderu00/vps). Se os secrets da VPS existirem, já atualiza lá.
 # Secrets: VPS_HOST, VPS_USER, VPS_SSH_KEY
 on:
@@ -31,9 +31,6 @@ jobs:
         with:
           context: .
           push: true
-          # Mesmo valor do handle_path no Caddyfile do repo vps.
-          build-args: |
-            NEXT_PUBLIC_BASE_PATH=/portfolio
           # :sha-<commit> fica no ghcr para rollback (troque :latest por ela no compose da VPS).
           tags: |
             ghcr.io/wenderu00/portfolio:latest
