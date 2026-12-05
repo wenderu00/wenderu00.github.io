@@ -180,6 +180,10 @@ test("structured data describes the person", () => {
   assert.ok(person.sameAs.includes("https://github.com/wenderu00"));
 });
 
+test("the hub with all projects is linked in the hero and the footer", () => {
+  assert.equal((html.match(/href="https:\/\/hub\.marciowendell\.com\.br\/"/g) ?? []).length, 2);
+});
+
 test("LinkedIn and CV are linked in the hero and the footer", () => {
   assert.equal((html.match(/href="https:\/\/www\.linkedin\.com\/in\/marcio-wendell"/g) ?? []).length, 2);
   assert.equal((html.match(/href="\/curriculo-marcio-wendell\.pdf"/g) ?? []).length, 2);

@@ -100,6 +100,7 @@ function ProfileLinks() {
       <SecondaryLink href={contact.github}>GitHub</SecondaryLink>
       <SecondaryLink href={contact.youtube}>YouTube</SecondaryLink>
       <SecondaryLink href={contact.cv}>Baixar CV</SecondaryLink>
+      <SecondaryLink href={contact.projetos}>Todos os projetos</SecondaryLink>
     </>
   );
 }

@@ -25,6 +25,8 @@ export const contact = {
   youtube: "https://www.youtube.com/@MW_JS_Testing",
   linkedin: "https://www.linkedin.com/in/marcio-wendell",
   cv: `${basePath}/curriculo-marcio-wendell.pdf`,
+  // Hub: lista de todos os projetos, cada um no próprio subdomínio.
+  projetos: "https://hub.marciowendell.com.br/",
 };
 
 export type ServiceIcon = "terminal" | "shield" | "flow" | "spark";
