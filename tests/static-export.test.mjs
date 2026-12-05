@@ -89,7 +89,7 @@ test("MW badge is the logo and the favicon", () => {
 });
 
 test("link preview image is exported with an absolute URL", () => {
-  const match = html.match(/<meta property="og:image" content="(https:\/\/wenderu00\.github\.io\/[^"]+)"/);
+  const match = html.match(/<meta property="og:image" content="(https:\/\/marciowendell\.com\.br\/[^"]+)"/);
   assert.ok(match, "og:image meta with absolute URL");
   const file = new URL(match[1]).pathname.slice(1);
   assert.match(file, /\.png$/, "the static server sets the content type from the file extension");
@@ -158,14 +158,14 @@ test("pipeline motion graphic lists the delivery steps", () => {
 
 test("search engines get a sitemap and robots.txt", () => {
   const sitemap = readFileSync(path.join(outDir, "sitemap.xml"), "utf8");
-  assert.match(sitemap, /<loc>https:\/\/wenderu00\.github\.io<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/marciowendell\.com\.br<\/loc>/);
   const robots = readFileSync(path.join(outDir, "robots.txt"), "utf8");
   assert.match(robots, /Allow: \//);
-  assert.match(robots, /Sitemap: https:\/\/wenderu00\.github\.io\/sitemap\.xml/);
+  assert.match(robots, /Sitemap: https:\/\/marciowendell\.com\.br\/sitemap\.xml/);
 });
 
 test("link previews and canonical URL are set", () => {
-  assert.match(html, /<link rel="canonical" href="https:\/\/wenderu00\.github\.io"/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/marciowendell\.com\.br"/);
   assert.match(html, /<meta property="og:title" content="Márcio Wendell · Portfólio"/);
   assert.match(html, /<meta property="og:locale" content="pt_BR"/);
   assert.match(html, /<meta name="twitter:card" content="summary_large_image"/);
