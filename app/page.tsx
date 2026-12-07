@@ -351,6 +351,12 @@ export default function Home() {
             <ProfileLinks />
           </div>
         </div>
+        <div className={container}>
+          <p className="max-w-prose border-t border-line py-6 text-sm text-ink-muted">
+            Este site não usa cookies. Usa o Microsoft Clarity, que registra cliques, rolagem e uma gravação da navegação, para entender como a página é
+            usada; esses dados vão para a Microsoft.
+          </p>
+        </div>
       </footer>
     </div>
   );

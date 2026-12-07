@@ -213,6 +213,12 @@ test("mutant game ships its code as real text and leaves GSAP out of the first l
   }
 });
 
+test("footer tells visitors the site uses Microsoft Clarity and no cookies", () => {
+  const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? "";
+  assert.match(footer, /Microsoft Clarity/);
+  assert.match(footer, /não usa cookies/);
+});
+
 test("interface copy never uses an em dash", () => {
   assert.doesNotMatch(html, /—/);
 });

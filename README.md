@@ -83,6 +83,8 @@ npm run test:e2e   # gera os specs BDD e roda o Playwright contra out/ (rode npm
 
 Na primeira execução dos testes E2E, instale o navegador com `npx playwright install chromium`.
 
+O Microsoft Clarity (`components/clarity.tsx`, cópia do item `clarity` do @mw/ui) só carrega em `marciowendell.com.br`. Os E2E garantem que nada sai em localhost, e o projeto `producao` aponta o domínio para o servidor local, com o `clarity.ms` interceptado, sem mandar dados.
+
 ## Deploy
 
 - Todo PR para `main` roda lint, testes unitários, testes de mutação, testes do build, geração do currículo e testes E2E (`.github/workflows/ci.yml`).
