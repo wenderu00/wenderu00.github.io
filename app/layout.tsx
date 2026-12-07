@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Clarity } from "@/components/clarity";
 import { site } from "./content";
 import { MotionProvider } from "./motion-provider";
 import "./globals.css";
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body>
         <MotionProvider>{children}</MotionProvider>
+        <Clarity id="zpkcmohbir" dominio="marciowendell.com.br" />
       </body>
     </html>
   );
