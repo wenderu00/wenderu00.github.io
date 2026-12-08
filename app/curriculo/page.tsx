@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { contact, featuredProjects, otherProjects, profile, services, site, stack } from "../content";
+import { contact, featuredProjects, otherProjects, profile, site, stack } from "../content";
 
 export const metadata: Metadata = {
   title: `Currículo · ${site.name}`,
@@ -8,6 +8,32 @@ export const metadata: Metadata = {
 };
 
 const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
+
+const experience = featuredProjects.filter((project) => project.kind === "experiencia");
+const projects = featuredProjects.filter((project) => project.kind === "projeto");
+
+function Project({ project }: { project: (typeof featuredProjects)[number] }) {
+  return (
+    <article className="flex flex-col gap-1">
+      <div className="flex break-inside-avoid break-after-avoid flex-col gap-1">
+        <h3 className="font-display text-[15px] font-bold text-black">{project.title}</h3>
+        <p className="font-mono text-[10.5px] tracking-[0.04em] text-neutral-500">
+          {project.kicker}
+          {project.period ? ` · ${project.period.toUpperCase()}` : ""}
+        </p>
+        <p>{project.summary}</p>
+      </div>
+      <ul className="flex list-disc flex-col gap-0.5 pl-4">
+        {project.points.map((point) => (
+          <li key={point} className="break-inside-avoid">
+            {point}
+          </li>
+        ))}
+      </ul>
+      <p className="font-mono text-[10.5px] text-neutral-500">{project.tech}</p>
+    </article>
+  );
+}
 
 function Section({ title, long, children }: { title: string; long?: boolean; children: ReactNode }) {
   return (
@@ -43,41 +69,10 @@ export default function Curriculo() {
           <p>{profile.currentWork}</p>
         </Section>
 
-        <Section title="Experiência e projetos" long>
-          {featuredProjects.map((project) => (
-            <article key={project.title} className="flex break-inside-avoid flex-col gap-1">
-              <h3 className="font-display text-[15px] font-bold text-black">{project.title}</h3>
-              <p className="font-mono text-[10.5px] tracking-[0.04em] text-neutral-500">{project.kicker}</p>
-              <p>{project.summary}</p>
-              <ul className="flex list-disc flex-col gap-0.5 pl-4">
-                {project.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-              <p className="font-mono text-[10.5px] text-neutral-500">{project.tech}</p>
-            </article>
+        <Section title="Experiência profissional">
+          {experience.map((project) => (
+            <Project key={project.title} project={project} />
           ))}
-        </Section>
-
-        <Section title="Outros projetos">
-          <ul className="flex flex-col gap-1">
-            {otherProjects.map((project) => (
-              <li key={project.title} className="break-inside-avoid">
-                <strong className="text-black">{project.title}</strong>: {project.text}{" "}
-                <span className="font-mono text-[10.5px] text-neutral-500">({project.tech})</span>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section title="Competências">
-          <ul className="flex flex-col gap-1">
-            {services.map((service) => (
-              <li key={service.title} className="break-inside-avoid">
-                <strong className="text-black">{service.title}</strong>: {service.text}
-              </li>
-            ))}
-          </ul>
         </Section>
 
         <Section title="Stack">
@@ -94,6 +89,24 @@ export default function Curriculo() {
         <Section title="Formação">
           <p>{profile.education}</p>
         </Section>
+
+        <Section title="Projetos" long>
+          {projects.map((project) => (
+            <Project key={project.title} project={project} />
+          ))}
+        </Section>
+
+        <Section title="Outros projetos" long>
+          <ul className="flex flex-col gap-1">
+            {otherProjects.map((project) => (
+              <li key={project.title} className="break-inside-avoid">
+                <strong className="text-black">{project.title}</strong>: {project.text}{" "}
+                <span className="font-mono text-[10.5px] text-neutral-500">({project.tech})</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
       </main>
     </div>
   );

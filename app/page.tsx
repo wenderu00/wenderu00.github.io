@@ -22,7 +22,7 @@ import { StackFilter } from "./stack-filter";
 
 const container = "mx-auto max-w-[1200px] px-6";
 
-const availability = "// disponível para projetos full-stack";
+const availability = "// disponível: full-stack AI-first";
 
 const person = {
   "@context": "https://schema.org",
@@ -169,7 +169,7 @@ export default function Home() {
           <HeroBackdrop />
           <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-7">
             <p className="hero-rise font-mono text-sm tracking-[0.04em] text-accent">
-              DESENVOLVEDOR FULL-STACK · RECIFE, PE
+              DESENVOLVEDOR FULL-STACK AI-FIRST · RECIFE, PE
             </p>
             <ScrambleHeading
               text="Márcio Wendell"
@@ -208,9 +208,9 @@ export default function Home() {
             <SectionTitle index="01">Quem sou eu?</SectionTitle>
             <div className="flex max-w-[820px] flex-col gap-5 text-ink-soft">
               <p>
-                Sou desenvolvedor full-stack, moro em Recife (PE) e curso Sistemas de Informação no Centro de
-                Informática da UFPE. Meu ponto mais forte é o front-end com Next.js e Tailwind, e venho ampliando de
-                forma consistente o back-end e a qualidade de software.
+                Sou desenvolvedor full-stack AI-first, moro em Recife (PE) e curso Sistemas de Informação no Centro de
+                Informática da UFPE, com conclusão prevista para 2027. Meu ponto mais forte é o front-end com Next.js e
+                Tailwind, e venho ampliando de forma consistente o back-end, a infraestrutura e a qualidade de software.
               </p>
               <p>
                 Gosto de entender o porquê das coisas. Isso me levou a estudar arquitetura funcional com Effect-TS,
@@ -219,9 +219,10 @@ export default function Home() {
                 protegem o código e faço testes de carga antes de lançar.
               </p>
               <p>
-                Hoje também exploro como usar agentes de IA de forma eficiente no desenvolvimento. Criei o conceito de
-                &quot;semeadura&quot;: investir esforço em artefatos reutilizáveis (testes, guias de arquitetura,
-                pipelines e geradores) que continuam gerando valor sem custo recorrente.
+                Trabalho com agentes de IA no centro do desenvolvimento, e não como um extra: eles escrevem, e testes,
+                schemas e revisores conferem antes de entregar. Daí vem o conceito de &quot;semeadura&quot;: investir
+                esforço em artefatos reutilizáveis (testes, guias de arquitetura, pipelines, geradores e um design
+                system próprio) que continuam gerando valor sem custo recorrente.
               </p>
             </div>
             <SeedGarden />
@@ -341,7 +342,7 @@ export default function Home() {
         <div className={`${container} flex flex-wrap items-end justify-between gap-8 py-[72px]`}>
           <div className="flex flex-col gap-3">
             <h2 className="font-display text-[40px] font-bold tracking-[-0.02em]">Vamos conversar?</h2>
-            <p className="text-ink-muted">Aberto a oportunidades full-stack, projetos e parcerias.</p>
+            <p className="text-ink-muted">Aberto a oportunidades full-stack AI-first, projetos e parcerias.</p>
             <a href={`mailto:${contact.email}`} className="font-mono text-accent underline-offset-4 transition-colors duration-200 hover:text-accent-hover hover:underline">
               {contact.email}
             </a>
