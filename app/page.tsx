@@ -297,7 +297,9 @@ export default function Home() {
                 className="flex flex-col gap-6 rounded-xl border border-line bg-surface p-[clamp(24px,4vw,40px)] transition-colors duration-200 hover:border-accent"
               >
                 <div className="flex flex-col gap-2">
-                  <p className="font-mono text-[13px] text-accent">{project.kicker}</p>
+                  <p className="font-mono text-[13px] text-accent">
+                    {project.period ? `${project.kicker} · ${project.period.toUpperCase()}` : project.kicker}
+                  </p>
                   <h3 className="font-display text-[clamp(28px,3.5vw,36px)] leading-tight font-extrabold tracking-[-0.02em]">
                     {project.title}
                   </h3>
