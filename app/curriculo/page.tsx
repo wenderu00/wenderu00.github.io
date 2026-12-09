@@ -18,8 +18,7 @@ function Project({ project }: { project: (typeof featuredProjects)[number] }) {
       <div className="flex break-inside-avoid break-after-avoid flex-col gap-1">
         <h3 className="font-display text-[15px] font-bold text-black">{project.title}</h3>
         <p className="font-mono text-[10.5px] tracking-[0.04em] text-neutral-500">
-          {project.kicker}
-          {project.period ? ` · ${project.period.toUpperCase()}` : ""}
+          {project.period ? `${project.kicker} · ${project.period.toUpperCase()}` : project.kicker}
         </p>
         <p>{project.summary}</p>
       </div>
