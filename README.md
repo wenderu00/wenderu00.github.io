@@ -1,6 +1,6 @@
 # Márcio Wendell · Portfólio
 
-Portfólio pessoal de **Márcio Wendell**, desenvolvedor full-stack em Recife (PE).
+Portfólio pessoal de **Márcio Wendell**, desenvolvedor full-stack AI-first em Recife (PE).
 
 **No ar:** [marciowendell.com.br](https://marciowendell.com.br)
 

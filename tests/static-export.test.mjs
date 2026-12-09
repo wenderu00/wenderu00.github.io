@@ -51,11 +51,14 @@ test("contact links are real", () => {
 });
 
 test("projects are listed", () => {
-  for (const name of ["BioQuest", "mutcli", "XPomodoro", "prova-cli", "SpatialDev", "The Galadur", "Semeadura de agentes"]) {
+  for (const name of ["@mw/ui", "BioQuest", "XPomodoro", "The Galadur", "Semeadura de agentes", "Ônibus complementar de Jaboatão", "MW Algébrico"]) {
     assert.ok(html.includes(name), name);
   }
   assert.ok(!html.includes("RTS no navegador"), "RTS card is replaced by The Galadur");
   assert.ok(!html.includes("Phoenix LiveView"), "XPomodoro uses the public repo stack");
+  for (const name of ["mutcli", "prova-cli", "SpatialDev"]) {
+    assert.ok(!html.includes(name), `${name} was removed`);
+  }
 });
 
 test("projects with public code link to it", () => {
@@ -66,6 +69,9 @@ test("projects with public code link to it", () => {
     "https://galadur.marciowendell.com.br/",
     "https://github.com/wenderu00/requisitos-pipeline",
     "https://github.com/wenderu00/bdd-e2e-tester",
+    "https://github.com/wenderu00/mwds",
+    "https://github.com/wenderu00/mw-onibus-jaboatao",
+    "https://onibus.marciowendell.com.br/",
   ]) {
     assert.ok(html.includes(`href="${href}"`), href);
   }
@@ -148,7 +154,7 @@ test("canvas scenes are hidden when printing", () => {
 });
 
 test("typing line keeps its full text in the HTML", () => {
-  assert.ok(html.includes("// disponível para projetos full-stack"));
+  assert.ok(html.includes("// disponível: full-stack AI-first"));
 });
 
 test("stack has its own section in the menu", () => {
@@ -186,8 +192,8 @@ test("structured data describes the person", () => {
   assert.ok(person.sameAs.includes("https://github.com/wenderu00"));
 });
 
-test("the hub with all projects is linked in the hero and the footer", () => {
-  assert.equal((html.match(/href="https:\/\/hub\.marciowendell\.com\.br\/"/g) ?? []).length, 2);
+test("the hub with all projects is linked in the hero, the footer and the @mw/ui card", () => {
+  assert.equal((html.match(/href="https:\/\/hub\.marciowendell\.com\.br\/"/g) ?? []).length, 3);
 });
 
 test("LinkedIn and CV are linked in the hero and the footer", () => {
@@ -197,7 +203,7 @@ test("LinkedIn and CV are linked in the hero and the footer", () => {
 
 test("CV page is built from the site content and kept out of search", () => {
   const cv = readFileSync(path.join(outDir, "curriculo.html"), "utf8");
-  for (const text of ["Márcio Wendell", "Experiência e projetos", "BioQuest", "Semeadura de agentes", "Effect-TS", "linkedin.com/in/marcio-wendell"]) {
+  for (const text of ["Márcio Wendell", "Experiência profissional", "JOIN TECNOLOGIA", "Projetos", "@mw/ui", "BioQuest", "Semeadura de agentes", "Effect-TS", "2027", "linkedin.com/in/marcio-wendell"]) {
     assert.ok(cv.includes(text), text);
   }
   assert.match(cv, /<meta name="robots" content="noindex"/);
