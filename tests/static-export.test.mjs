@@ -203,7 +203,7 @@ test("LinkedIn and CV are linked in the hero and the footer", () => {
 
 test("CV page is built from the site content and kept out of search", () => {
   const cv = readFileSync(path.join(outDir, "curriculo.html"), "utf8");
-  for (const text of ["Márcio Wendell", "Experiência profissional", "JOIN TECNOLOGIA", "Projetos", "@mw/ui", "BioQuest", "Semeadura de agentes", "Effect-TS", "2027", "linkedin.com/in/marcio-wendell"]) {
+  for (const text of ["Márcio Wendell", "Experiência profissional", "JOIN TECNOLOGIA · DESDE NOV/2025", "Projetos", "@mw/ui", "BioQuest", "Semeadura de agentes", "Effect-TS", "2027", "linkedin.com/in/marcio-wendell"]) {
     assert.ok(cv.includes(text), text);
   }
   assert.match(cv, /<meta name="robots" content="noindex"/);

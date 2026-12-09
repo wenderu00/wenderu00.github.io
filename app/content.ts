@@ -84,7 +84,7 @@ export const featuredProjects: {
   {
     kicker: "SETOR PÚBLICO · JOIN TECNOLOGIA",
     kind: "experiencia",
-    period: "Atual",
+    period: "Desde nov/2025",
     title: "Sistemas da Secretaria da Mulher de PE",
     summary: "Observatório da Mulher, Empreende e Protege Mulher, sistemas do Governo de Pernambuco.",
     points: [
